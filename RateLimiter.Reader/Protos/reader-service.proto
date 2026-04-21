@@ -1,0 +1,22 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "RateLimiter.Reader";
+
+package reader;
+
+
+service Reader {
+  rpc GetAllLimits (GetAllLimitsRequest) returns (GetAllLimitsResponse);
+}
+
+message GetAllLimitsRequest {}
+
+message GrpcRateLimit {
+  string id = 1;
+  string route = 2;
+  int32 requestsPerMinute = 3;
+}
+
+message GetAllLimitsResponse {
+  repeated GrpcRateLimit rateLimits = 1;
+}
