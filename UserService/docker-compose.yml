@@ -1,0 +1,22 @@
+﻿services:
+  postgres:
+    image: postgres:15
+    container_name: userdb-postgres
+    environment:
+      POSTGRES_DB: userdb
+      POSTGRES_USER: user_service
+      POSTGRES_PASSWORD: password123
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./Database:/docker-entrypoint-initdb.d
+    networks:
+      - rate-limiter-lab
+
+volumes:
+  postgres_data:
+
+networks:
+  rate-limiter-lab:
+    name: rate-limiter-lab     
