@@ -1,0 +1,26 @@
+﻿services:
+  mongodb:
+    image: mongo:4.4
+    container_name: mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongodb-keyfile:/etc/mongo-keyfile:ro
+    command: >
+      bash -c "cp /etc/mongo-keyfile /data/db/mongodb-keyfile &&
+               chmod 400 /data/db/mongodb-keyfile &&
+               mongod --replSet rs0 --keyFile /data/db/mongodb-keyfile --auth --bind_ip_all"
+    networks:
+      - rate-limiter-lab
+
+volumes:
+  mongodb_data:
+
+networks:
+  rate-limiter-lab:
+    external: true
